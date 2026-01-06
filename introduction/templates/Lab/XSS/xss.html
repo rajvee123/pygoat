@@ -90,7 +90,13 @@
             </p>
             <p class="bp">The goal of this challenge is for the attacker to find a way to execute arbitrary JavaScript code on the page and retrieve the data stored in the cookie. The attacker must be able to bypass the escaping mechanism and find a way to inject their own code into the page.
             </p> 
-            <p class="bp">But the problem is <code>&lt;script &gt;</code> tag is sanitised by the server so we have to use another method to bypass this. </p>
+            <p class="bp">
+            But the problem is the <code>&lt;script&gt;</code> tag is filtered by the server in a <b>case-sensitive</b> manner.
+            This means lowercase <code>&lt;script&gt;</code> tags are blocked, but case variations like
+            <code>&lt;SCRIPT&gt;</code> or mixed-case payloads may still bypass the filter.
+            The goal of this lab is to explore alternative XSS vectors beyond basic script tags.
+            </p>
+
             <div class="container"> <code> &lt;img src=x onerror=alert(document.cookie) &gt;</code></div>
             <p class="bp">Try changing the value of cookie set flag=success</p>
             <div class="container"> <code> &lt;img src=x onerror=document.cookie="flag=success";  &gt;</code></div>
